@@ -1,0 +1,959 @@
+{
+  "title": "Keturah declared capability discovery — initial product model",
+  "changes": [
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "keturah-product-design",
+        "path": "design-work/product-iomr/design-basis.md",
+        "ref": "2026-12-07-issue-17-candidate"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-declared-capability-discovery",
+        "type": "Intent",
+        "name": "Declared capability discovery",
+        "description": "Discover and inspect available declared capabilities, their versioned contracts, interface schemas and compatible invocation boundaries across independent products, and keep unavailable, denied and changed states explicit where this product already supports them or a later decision justifies them.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Owner purpose"
+          ],
+          "inference": "The sentence completes the purpose clause in issue #17 into an intent. It is not a separate confirmation, so the root intent stays inferred."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "decision-discovery-boundary",
+        "type": "Decision",
+        "name": "Discovery boundary",
+        "description": "Keturah discovers and inspects declared capabilities and the contracts those declarations carry. Discovery is not access, not authority to invoke, not execution, not a finding of semantic truth, not product intentionality, and not cognitive pertinence. A capability being offered does not permit its invocation. The catalogue itself does not require another product.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Discovery boundary"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "actor-catalogue-reader",
+        "type": "Actor",
+        "name": "Catalogue reader",
+        "description": "The person who inspects declared capabilities, their schemas and the marks on a call contract.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Inspectable catalogue"
+          ],
+          "inference": "A person reads the catalogue. The actor is that role, not a named person, and is not Abigail."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-keturah",
+        "type": "System",
+        "name": "Keturah",
+        "description": "The catalogue that keeps declared capabilities, their schema version and their call contracts, and does not grant invocation.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Owner purpose"
+          ],
+          "inference": "The product under model is Keturah itself. No other product is this system."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "system-capability-caller",
+        "type": "System",
+        "name": "Capability caller",
+        "description": "A system that asks Keturah to serve a declared call. Asking does not create a handler or an authority.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary"
+          ],
+          "inference": "A caller is distinct from the reader. No particular product is that caller."
+        }
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-inspectable-catalogue",
+        "type": "Intent",
+        "name": "Inspectable catalogue",
+        "description": "Let a reader inspect declared capabilities, their schemas and the schema version of a manifest, including capabilities that are not tools.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Inspectable catalogue"
+          ],
+          "inference": "Refinement of the root purpose. The current spoken schema version is evidence, not a permanent number chosen here."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-inspectable-catalogue",
+        "to": "intent-declared-capability-discovery",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-inspectable-catalogue-refines-intent-declared-capability-discovery"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-invocation-boundary",
+        "type": "Intent",
+        "name": "Invocation boundary",
+        "description": "Keep discovery separate from invocation, and refuse a served call that has no handler without treating that refusal as an authority grant.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary"
+          ],
+          "inference": "Refinement of the root purpose. It records the missing-handler behaviour and does not invent an organisational grant."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-invocation-boundary",
+        "to": "intent-declared-capability-discovery",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-invocation-boundary-refines-intent-declared-capability-discovery"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-checkable-contract",
+        "type": "Intent",
+        "name": "Checkable call contract",
+        "description": "Keep anchored evidence distinguishable from a bare note, and keep an unassessed confidence distinct from a low one.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Contract states"
+          ],
+          "inference": "Refinement of the root purpose. It does not freeze the current evidence-kind list or confidence bands."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "refines",
+        "from": "intent-checkable-contract",
+        "to": "intent-declared-capability-discovery",
+        "rationale": "This refinement narrows the root purpose and does not replace it.",
+        "id": "intent-checkable-contract-refines-intent-declared-capability-discovery"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-readable-capability",
+        "type": "Outcome",
+        "name": "Readable capability",
+        "description": "A reader can address two products' tools that share a local name, see a prompt that is not a tool, and see a rejected schema version.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Inspectable catalogue"
+          ],
+          "inference": "Observable form of the catalogue refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "Namespaced lookup returns each fixture tool separately. The prompt is inspectable and is absent from the MCP tool list. A manifest whose schema version is not the version this catalogue speaks is rejected."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-readable-capability",
+        "to": "intent-inspectable-catalogue",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-readable-capability-delivers-intent-inspectable-catalogue"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-call-without-handler-is-refused",
+        "type": "Outcome",
+        "name": "A call without a handler is refused",
+        "description": "A caller that asks for a declared tool with no handler receives a refusal, and inspecting the catalogue does not run the tool.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary"
+          ],
+          "inference": "Observable form of the invocation-boundary refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "The fixture tool with no handler is refused. The refusal is not an authority to act. Inspecting the registry does not call the tool."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-call-without-handler-is-refused",
+        "to": "intent-invocation-boundary",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-call-without-handler-is-refused-delivers-intent-invocation-boundary"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-visible-contract-marks",
+        "type": "Outcome",
+        "name": "Visible contract marks",
+        "description": "A reader can tell anchored evidence from a bare note, and can tell an unassessed confidence from a low one.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Contract states"
+          ],
+          "inference": "Observable form of the contract refinement. The measure names the specified fixture and is not a test result.",
+          "measure": "Fixture evidence with a ref is distinguishable from a bare note. Unassessed is not reported as low."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "delivers",
+        "from": "outcome-visible-contract-marks",
+        "to": "intent-checkable-contract",
+        "rationale": "This outcome is the observable fulfilment of that refinement.",
+        "id": "outcome-visible-contract-marks-delivers-intent-checkable-contract"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-inspect-catalogue",
+        "type": "Model",
+        "name": "Inspect the catalogue",
+        "description": "The catalogue reader asks Keturah for the declared capabilities of one or more products. Keturah returns the declarations, their schemas and the tool projection.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Inspectable catalogue"
+          ],
+          "inference": "Interaction that produces the readable capability. The reader inspects. Keturah does not invoke."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-inspect-catalogue",
+        "to": "outcome-readable-capability",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-inspect-catalogue-serves-outcome-readable-capability"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-inspect-catalogue",
+        "to": "actor-catalogue-reader",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-inspect-catalogue-involves-actor-catalogue-reader"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-inspect-catalogue",
+        "to": "system-keturah",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-inspect-catalogue-involves-system-keturah"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-serve-declared-call",
+        "type": "Model",
+        "name": "Serve a declared call",
+        "description": "The capability caller asks Keturah to serve one declared tool. Keturah runs it only when a handler is registered, and returns an error otherwise.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary"
+          ],
+          "inference": "Interaction that produces the refused call. The caller and Keturah are both systems. The refusal is not an authority grant."
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-serve-declared-call",
+        "to": "outcome-call-without-handler-is-refused",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-serve-declared-call-serves-outcome-call-without-handler-is-refused"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-serve-declared-call",
+        "to": "system-capability-caller",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-serve-declared-call-involves-system-capability-caller"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-serve-declared-call",
+        "to": "system-keturah",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-serve-declared-call-involves-system-keturah"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-read-call-contract",
+        "type": "Model",
+        "name": "Read a call contract",
+        "description": "The catalogue reader asks Keturah how a call's evidence and confidence are marked. Keturah returns those marks without judging cognitive significance.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Contract states"
+          ],
+          "inference": "Interaction that produces the visible contract marks. It does not freeze the current vocabulary as an ontology."
+        },
+        "interaction": [
+          "human-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "serves",
+        "from": "model-read-call-contract",
+        "to": "outcome-visible-contract-marks",
+        "rationale": "This interaction is what produces the observable outcome.",
+        "id": "model-read-call-contract-serves-outcome-visible-contract-marks"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-read-call-contract",
+        "to": "actor-catalogue-reader",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-read-call-contract-involves-actor-catalogue-reader"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "involves",
+        "from": "model-read-call-contract",
+        "to": "system-keturah",
+        "rationale": "This participant takes part in the interaction.",
+        "id": "model-read-call-contract-involves-system-keturah"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-declared-capability-is-inspectable",
+        "type": "Requirement",
+        "name": "A declared capability is inspectable",
+        "description": "Keturah SHALL let a reader inspect a declared capability, including its name, description and schemas, without invoking it.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Inspectable catalogue"
+          ],
+          "acceptance": "The fixture tools and the prompt can be read. Reading them does not call them."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-declared-capability-is-inspectable",
+        "to": "model-inspect-catalogue",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-declared-capability-is-inspectable-specifies-model-inspect-catalogue"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-schema-version-is-checked",
+        "type": "Requirement",
+        "name": "The schema version is checked",
+        "description": "Keturah SHALL reject a manifest whose schema version is not the schema version this catalogue speaks.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Inspectable catalogue"
+          ],
+          "acceptance": "The fixture manifest with a different schema version is rejected. This requirement does not freeze the current spoken version as a permanent number."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-schema-version-is-checked",
+        "to": "model-inspect-catalogue",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-schema-version-is-checked-specifies-model-inspect-catalogue"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-mcp-view-is-a-projection",
+        "type": "Requirement",
+        "name": "The MCP tool list is a projection",
+        "description": "Keturah SHALL present the MCP tool list as a projection of tool capabilities, and SHALL keep prompts and resources inspectable without presenting them as tools.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Inspectable catalogue"
+          ],
+          "acceptance": "The fixture prompt is readable and is absent from the MCP tool list."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-mcp-view-is-a-projection",
+        "to": "model-inspect-catalogue",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-mcp-view-is-a-projection-specifies-model-inspect-catalogue"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-catalogue-records-the-declaration",
+        "type": "Requirement",
+        "name": "The catalogue records the declaration",
+        "description": "Keturah SHALL record the declaration it was given, and SHALL NOT add a fingerprint or a session pin.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "inferred",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary"
+          ],
+          "acceptance": "The fixture catalogue contains the declared tools and the prompt. It does not contain a fingerprint or a session pin.",
+          "inference": "This repository has no per-tool fingerprint and no session pin. Whether some other contract must be adopted is open, so this requirement does not invent either."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-catalogue-records-the-declaration",
+        "to": "model-inspect-catalogue",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-catalogue-records-the-declaration-specifies-model-inspect-catalogue"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-offer-is-not-permission",
+        "type": "Requirement",
+        "name": "An offer is not permission",
+        "description": "Keturah SHALL NOT treat a declared capability as permission to invoke it.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Discovery boundary"
+          ],
+          "acceptance": "Listing a fixture tool does not authorise a call. Invoking it because it is listed fails the check."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-offer-is-not-permission",
+        "to": "model-serve-declared-call",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-offer-is-not-permission-specifies-model-serve-declared-call"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-call-without-handler-is-refused",
+        "type": "Requirement",
+        "name": "A call without a handler is refused",
+        "description": "Where Keturah serves a call, it SHALL refuse a tool that has no handler, and that refusal SHALL NOT be an authority to act.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary"
+          ],
+          "acceptance": "The fixture tool with no handler is refused and is not run. The refusal does not record an authority."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-call-without-handler-is-refused",
+        "to": "model-serve-declared-call",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-call-without-handler-is-refused-specifies-model-serve-declared-call"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-inspection-does-not-invoke",
+        "type": "Requirement",
+        "name": "Inspection does not invoke",
+        "description": "Keturah SHALL NOT invoke a capability as a consequence of inspecting or listing it.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary"
+          ],
+          "acceptance": "Reading the fixture registry leaves both tools uncalled."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inspection-does-not-invoke",
+        "to": "model-inspect-catalogue",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-inspection-does-not-invoke-specifies-model-inspect-catalogue"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-inspection-does-not-invoke",
+        "to": "model-serve-declared-call",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-inspection-does-not-invoke-specifies-model-serve-declared-call"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-anchored-evidence-is-distinguishable",
+        "type": "Requirement",
+        "name": "Anchored evidence is distinguishable",
+        "description": "Keturah SHALL keep evidence that points at a ref distinguishable from a bare note, and SHALL NOT treat the bare note as that check.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Contract states"
+          ],
+          "acceptance": "Fixture evidence with a ref is distinguishable from a bare note. Treating the note as anchored fails the check."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-anchored-evidence-is-distinguishable",
+        "to": "model-read-call-contract",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-anchored-evidence-is-distinguishable-specifies-model-read-call-contract"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-unassessed-is-distinct",
+        "type": "Requirement",
+        "name": "Unassessed confidence stays distinct",
+        "description": "Keturah SHALL keep an unassessed confidence distinct from a low confidence.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Contract states"
+          ],
+          "acceptance": "The fixture does not report unassessed as low."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-unassessed-is-distinct",
+        "to": "model-read-call-contract",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-unassessed-is-distinct-specifies-model-read-call-contract"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-keturah-does-not-judge-significance",
+        "type": "Requirement",
+        "name": "Keturah does not judge significance",
+        "description": "Keturah SHALL NOT decide semantic truth, product intentionality, or cognitive pertinence.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Discovery boundary"
+          ],
+          "acceptance": "The model names no cognitive intent and records no pertinence judgement."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-keturah-does-not-judge-significance",
+        "to": "model-inspect-catalogue",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-keturah-does-not-judge-significance-specifies-model-inspect-catalogue"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-keturah-does-not-judge-significance",
+        "to": "model-serve-declared-call",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-keturah-does-not-judge-significance-specifies-model-serve-declared-call"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-keturah-does-not-judge-significance",
+        "to": "model-read-call-contract",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-keturah-does-not-judge-significance-specifies-model-read-call-contract"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-no-required-product",
+        "type": "Requirement",
+        "name": "The catalogue needs no other product",
+        "description": "Keturah SHALL keep the catalogue usable from declared capabilities alone.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "evidence": [
+            "keturah-product-design:design-work/product-iomr/design-basis.md#Discovery boundary"
+          ],
+          "acceptance": "The fixture catalogue is built without a call to Abigail or another product."
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-required-product",
+        "to": "model-inspect-catalogue",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-no-required-product-specifies-model-inspect-catalogue"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-required-product",
+        "to": "model-serve-declared-call",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-no-required-product-specifies-model-serve-declared-call"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-no-required-product",
+        "to": "model-read-call-contract",
+        "rationale": "This constraint governs that interaction and is the check for its outcome.",
+        "id": "requirement-no-required-product-specifies-model-read-call-contract"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-declared-capability-is-inspectable",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-declared-capability-is-inspectable"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-schema-version-is-checked",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-schema-version-is-checked"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-mcp-view-is-a-projection",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-mcp-view-is-a-projection"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-offer-is-not-permission",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-offer-is-not-permission"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-call-without-handler-is-refused",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-call-without-handler-is-refused"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-inspection-does-not-invoke",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-inspection-does-not-invoke"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-anchored-evidence-is-distinguishable",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-anchored-evidence-is-distinguishable"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-unassessed-is-distinct",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-unassessed-is-distinct"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-keturah-does-not-judge-significance",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-keturah-does-not-judge-significance"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "requirement-no-required-product",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-requirement-no-required-product"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "model-inspect-catalogue",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-model-inspect-catalogue"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "model-serve-declared-call",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-model-serve-declared-call"
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "constrains",
+        "from": "decision-discovery-boundary",
+        "to": "model-read-call-contract",
+        "rationale": "The stated boundary constrains this record and does not by itself approve the model.",
+        "id": "decision-discovery-boundary-constrains-model-read-call-contract"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-001",
+        "Question": "Which of unavailable, denied and changed are product states beyond a missing find and a call with no handler?",
+        "Context": "Registry.find returns no capability when the name is absent. tools/call with no handler returns an error and does not run the tool. No state named unavailable, denied or changed is defined here.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "High",
+        "Owner": "product owner",
+        "Blocks": "requirement-call-without-handler-is-refused",
+        "Resolution": "unresolved",
+        "Evidence": "keturah-product-design:design-work/product-iomr/design-basis.md#Open questions"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-002",
+        "Question": "Are per-tool fingerprints or session pins a contract this catalogue must adopt?",
+        "Context": "This repository contains no per-tool fingerprint and no session pin. This model does not add either.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-catalogue-records-the-declaration",
+        "Resolution": "unresolved",
+        "Evidence": "keturah-product-design:design-work/product-iomr/design-basis.md#Open questions"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-003",
+        "Question": "Which of the proposed Abigail intent ids, once integrated, may this catalogue inform?",
+        "Context": "proposal-028ef4af4248ea7e0ab80439 is still proposed and its canonical records are empty. It holds intent-evolving-understanding, intent-differentiate-meaning, intent-discover-intentionality, intent-continuity, intent-preserve-dissonance, intent-autonomous-understanding, intent-scope-authority, intent-visible-accessible-understanding and intent-reciprocal-understanding. None of those ids is integrated and none is a record in this model.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-keturah-does-not-judge-significance",
+        "Resolution": "unresolved",
+        "Evidence": "keturah-product-design:design-work/product-iomr/design-basis.md#Significance stays outside"
+      }
+    },
+    {
+      "op": "add_question",
+      "question": {
+        "ID": "OQ-004",
+        "Question": "Which evidence kinds and confidence bands are product guarantees rather than the current checked vocabulary?",
+        "Context": "The current kind list and band list are the vocabulary the code checks. This model does not adopt them as a closed ontology.",
+        "Raised by": "initial modelling tranche",
+        "Date raised": "2026-12-07",
+        "Status": "open",
+        "Risk Level": "Medium",
+        "Owner": "product owner",
+        "Blocks": "requirement-anchored-evidence-is-distinguishable",
+        "Resolution": "unresolved",
+        "Evidence": "keturah-product-design:design-work/product-iomr/design-basis.md#Open questions"
+      }
+    }
+  ],
+  "base_revision": "3af8cf00e5b974a4823c30a4ab057866d1e509c8e1cb93ef7f885da8dca4549f",
+  "origin": "ai-inferred",
+  "author": "Grok",
+  "state": "proposed",
+  "id": "proposal-674a997896e658dc92b04e03"
+}
