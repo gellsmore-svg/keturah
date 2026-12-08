@@ -4,7 +4,7 @@ Run with Keturah, Tirzah at `babfe782310999b296ee456c62e8b6709cbd90de` and
 Milcah at `4f4480ca6178541b0f048c8c59d302976c729265` on PYTHONPATH.
 
 ```sh
-python -m pytest -q tests examples/test_supplier_discovery.py
+python -m pytest -q tests examples/check_supplier_discovery.py
 ```
 
 The catalogue exposes a host-bound read of an actual Tirzah JSON source and
