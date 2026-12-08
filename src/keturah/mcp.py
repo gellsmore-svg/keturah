@@ -26,11 +26,23 @@ Usage (example):
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from typing import Any, Callable, Mapping
 
 from .registry import Registry
+
+
+def tool_contract_revision(tool: Mapping[str, Any]) -> str:
+    """Fingerprint one already-visible MCP tool declaration.
+
+    This identifies exact projected content, including schemas and metadata.
+    Compare it against an earlier observation of the same namespaced tool.
+    Compatibility and invocation authority require separate checks.
+    """
+    encoded = json.dumps(dict(tool), sort_keys=True, separators=(",", ":"), allow_nan=False)
+    return "sha256:" + hashlib.sha256(encoded.encode("utf-8")).hexdigest()
 
 
 def _write_json(obj: dict[str, Any]) -> None:
