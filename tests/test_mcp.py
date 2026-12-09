@@ -153,3 +153,77 @@ def test_malformed_frames_return_jsonrpc_errors():
     assert responses[0]["id"] is None
     assert responses[1]["error"]["code"] == -32600  # Invalid Request
     assert responses[2]["id"] == 1 and "result" in responses[2]
+
+
+def test_observe_contract_evolution_without_invoking():
+    from keturah.mcp import tool_contract_revision
+
+    invoked = []
+
+    def local_lookup(format):
+        invoked.append(format)
+        return {"format": format}
+
+    guides = manifest("guides", capabilities=[
+        capability("lookup", "Find a guide"),
+        capability("explain", "Explain a guide", kind="prompt"),
+    ])
+
+    def observe(formats, version):
+        notes = manifest("notes", version=version, capabilities=[
+            capability("lookup", "Find a note", input_schema={
+                "type": "object",
+                "properties": {"format": {"enum": formats}},
+                "required": ["format"],
+            }),
+        ])
+        registry = Registry([notes, guides])
+        assert registry.find("guides.explain")[1].kind == "prompt"
+        assert {tool["name"] for tool in registry.to_mcp()["tools"]} == {
+            "notes.lookup", "guides.lookup",
+        }
+        response, = _capture_stdio(
+            lambda: run_stdio_server(registry, handlers={"notes.lookup": local_lookup}),
+            [json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"})],
+        )
+        tool, = response["result"]["tools"]
+        return tool
+
+    prior = observe(["text"], "1")
+    compatible = observe(["text", "markdown"], "2")
+    incompatible = observe(["markdown"], "2")
+    assert prior["name"] == compatible["name"] == incompatible["name"] == "notes.lookup"
+    assert tool_contract_revision(prior) == tool_contract_revision(observe(["text"], "2"))
+    assert len({tool_contract_revision(tool) for tool in (prior, compatible, incompatible)}) == 3
+    assert tool_contract_revision(prior) == tool_contract_revision(dict(reversed(list(prior.items()))))
+
+    # A consumer compatibility check for this fixture's one required enum input.
+    previous_inputs = set(prior["inputSchema"]["properties"]["format"]["enum"])
+    assert previous_inputs <= set(compatible["inputSchema"]["properties"]["format"]["enum"])
+    assert not previous_inputs <= set(incompatible["inputSchema"]["properties"]["format"]["enum"])
+    assert invoked == []
+
+
+def test_absent_denied_and_non_served_are_indistinguishable_to_caller():
+    def should_not_run():
+        raise AssertionError("Discovery and refusal must not invoke a handler")
+
+    private = capability("lookup", "Search the private notes")
+    requests = [
+        json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}),
+        json.dumps({"jsonrpc": "2.0", "id": 2, "method": "tools/call",
+                    "params": {"name": "notes.lookup"}}),
+    ]
+
+    def public_view(declarations, hosted, *, permitted):
+        # The host applies its disclosure and invocation policy before serving.
+        registry = Registry([manifest("notes", capabilities=declarations)])
+        handlers = hosted if permitted else {}
+        return _capture_stdio(lambda: run_stdio_server(registry, handlers=handlers), requests)
+
+    absent = public_view([], {}, permitted=True)
+    denied = public_view([private], {"notes.lookup": should_not_run}, permitted=False)
+    non_served = public_view([private], {}, permitted=True)
+    assert absent == denied == non_served
+    assert absent[0]["result"] == {"tools": []}
+    assert absent[1]["error"]["code"] == -32601
