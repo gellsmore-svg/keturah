@@ -537,7 +537,8 @@
           "basis": "stated",
           "evidence": [
             "keturah-product-design:design-work/product-iomr/design-basis.md#Discovery boundary",
-            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001",
+            "keturah-m1-evidence:examples/COGNITIVE-SUPPLIERS.md#What the run showed (a real stdio MCP session)"
           ],
           "acceptance": "Listing a fixture tool does not authorise a call. Invoking it because it is listed fails the check."
         }
@@ -565,7 +566,8 @@
           "basis": "stated",
           "evidence": [
             "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary",
-            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001",
+            "keturah-m1-evidence:examples/COGNITIVE-SUPPLIERS.md#What the run showed (a real stdio MCP session)"
           ],
           "acceptance": "Absent, withheld and non-served capabilities are indistinguishable on the fixture's public discovery and refusal surface."
         }
@@ -593,7 +595,8 @@
           "basis": "stated",
           "evidence": [
             "keturah-product-design:design-work/product-iomr/design-basis.md#Invocation boundary",
-            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001"
+            "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001",
+            "keturah-m1-evidence:examples/COGNITIVE-SUPPLIERS.md#What the run showed (a real stdio MCP session)"
           ],
           "acceptance": "Reading the fixture registry leaves both tools uncalled."
         }
@@ -961,6 +964,51 @@
         "Blocks": "requirement-anchored-evidence-is-distinguishable",
         "Resolution": "Preserve anchored evidence and attribution. Distinguish unassessed from low confidence. The current evidence vocabulary may evolve.",
         "Evidence": "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-004"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "keturah-m1-tranche",
+        "path": "BUILD-NEXT.md",
+        "ref": "cd08cc7b8d297ac6e459999044088e10e06a7dcf"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "keturah-m1-evidence",
+        "path": "examples/COGNITIVE-SUPPLIERS.md",
+        "ref": "be5707c3fbe4f9c43204ea5120c53344062bb1b3"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-unimplemented-capability-is-not-advertised",
+        "type": "Requirement",
+        "name": "An unimplemented capability is not advertised",
+        "description": "Keturah SHALL describe only operations a supplier actually implements at an exact, verified revision. Capabilities that are known but unimplemented, or that need host-held objects and cannot be served, SHALL be reported as unavailable with a reason and SHALL NOT be listed as callable.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "stated",
+          "acceptance": "With suppliers checked against exact pins, only operations resolved from the pinned code are listed; Abigail pre- and during-turn hooks absent at the pin, and library-only operations, appear in the unavailable report with a reason and never in the tool list; a checkout at another revision is refused.",
+          "inference": "Stated by the M1 tranche (do not advertise unimplemented operations). Recording a signature digest per served operation is an implementation choice.",
+          "evidence": [
+            "keturah-m1-tranche:BUILD-NEXT.md#P1 — optional cognitive capability contracts",
+            "keturah-m1-evidence:examples/COGNITIVE-SUPPLIERS.md#Suppliers at their pins"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "type": "specifies",
+        "from": "requirement-unimplemented-capability-is-not-advertised",
+        "to": "model-inspect-catalogue",
+        "rationale": "What a catalogue reader sees must match what suppliers implement.",
+        "id": "requirement-unimplemented-capability-is-not-advertised-specifies-model-inspect-catalogue"
       }
     }
   ],

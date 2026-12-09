@@ -71,3 +71,28 @@ never grants authority to call it.
   When it exists at a pin, it can be declared here.
 - Isolated CI runs without the suppliers, so this example is skipped there.
 - OQ-003 remains a collective question.
+
+## IOMR amendment through SCL
+
+`update_proposal` through SCL main `a84347d`, which contains the reviewed
+`13f11014`.
+
+| Item | Value |
+| --- | --- |
+| Base model revision | `3af8cf00e5b974a4823c30a4ab057866d1e509c8e1cb93ef7f885da8dca4549f` (unchanged) |
+| Proposal | `proposal-674a997896e658dc92b04e03` |
+| Revision | `0124931636a2…` → `5c0fd6d5fb7fb16170e5e3d1d76aa9f7fab54d287a4e2d66c23452ee360736cf` |
+| Preview | Valid with 0 findings, nothing destructive, 79 changes. Candidate `bb352de2c55441b1f5683882655be6b7941ac263bba589c9bf517c0bce3e0f9c`; digest `c9063f223ba301e531dd7b4a54960ed78423cf726452459dacb5e45d00fd5e6f` |
+| State | `proposed`, `approval_verified: false`. Nothing was approved. |
+
+The amendment made three kinds of change:
+
+- **Two sources:** the M1 tranche at `cd08cc7`, and this file at `be5707c`.
+- **Evidence on three existing requirements:** inspection does not invoke,
+  an offer is not permission, and a call without a handler is refused.
+  These are recorded as observed evidence, not as fulfilment of the
+  requirements.
+- **One new stated requirement**, `requirement-unimplemented-capability-is-not-advertised`,
+  which `specifies` the catalogue inspection model.
+
+OQ-003 stays open.
