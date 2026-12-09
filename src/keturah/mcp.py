@@ -75,6 +75,7 @@ def run_stdio_server(
     handlers: Mapping[str, Callable[..., Any]] | None = None,
     server_name: str = "keturah-mcp",
     server_version: str | None = None,
+    authorize: Callable[[str, str], bool] | None = None,
 ) -> None:
     """Run a blocking stdio MCP server.
 
@@ -87,6 +88,9 @@ def run_stdio_server(
               "product.name" when using Registry) to a callable that accepts
               **kwargs from the tool arguments and returns a JSON-serializable result.
 
+    authorize: optional host policy consulted with the name and exact declaration
+              fingerprint before disclosure and every call.
+
     The server is intentionally minimal and synchronous. It is suitable for
     local stdio MCP clients. For production use, wrap in a small process manager.
     """
@@ -98,6 +102,15 @@ def run_stdio_server(
             server_version = _pkg_version("keturah")
         except Exception:
             server_version = "0.0.0+local"
+
+    def visible_tools():
+        result = _callable_tools_result(registry.to_mcp(namespaced=True), handlers)
+        if authorize is not None:
+            result["tools"] = [
+                tool for tool in result["tools"]
+                if authorize(tool["name"], tool_contract_revision(tool))
+            ]
+        return result
 
     for raw_line in sys.stdin:
         line = raw_line.strip()
@@ -145,7 +158,7 @@ def run_stdio_server(
 
         if method == "tools/list":
             # Always return the current view from the registry
-            result = _callable_tools_result(registry.to_mcp(namespaced=True), handlers)
+            result = visible_tools()
             _write_json({"jsonrpc": "2.0", "id": req_id, "result": result})
             continue
 
@@ -157,6 +170,11 @@ def run_stdio_server(
                 _write_json(_error_response(req_id, -32602, "Missing tool name"))
                 continue
 
+            if not isinstance(name, str) or (authorize is not None and not any(
+                tool["name"] == name for tool in visible_tools()["tools"]
+            )):
+                _write_json(_error_response(req_id, -32601, "Tool unavailable"))
+                continue
             handler = handlers.get(name)
             if handler is None:
                 _write_json(
