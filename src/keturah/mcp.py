@@ -76,6 +76,7 @@ def run_stdio_server(
     server_name: str = "keturah-mcp",
     server_version: str | None = None,
     authorize: Callable[[str, str], bool] | None = None,
+    max_result_bytes: int | None = None,
 ) -> None:
     """Run a blocking stdio MCP server.
 
@@ -89,11 +90,18 @@ def run_stdio_server(
               **kwargs from the tool arguments and returns a JSON-serializable result.
 
     authorize: optional host policy consulted with the name and exact declaration
-              fingerprint before disclosure and every call.
+              fingerprint before discovery, invocation, and result publication.
+              A refusal after invocation withholds the result. Handlers remain
+              responsible for authorising any mutation at their own commit boundary.
+    max_result_bytes: optional encoded byte limit for result content.
 
     The server is intentionally minimal and synchronous. It is suitable for
     local stdio MCP clients. For production use, wrap in a small process manager.
     """
+    if max_result_bytes is not None and (
+        type(max_result_bytes) is not int or max_result_bytes <= 0
+    ):
+        raise ValueError("max_result_bytes must be a positive integer.")
     handlers = dict(handlers or {})
     if server_version is None:
         try:
@@ -131,10 +139,16 @@ def run_stdio_server(
 
         method = req.get("method")
         req_id = req.get("id")
-        params = req.get("params") or {}
+        params = req.get("params")
+        if params is None:
+            params = {}
 
         # Notifications (no id) are fire-and-forget
         if req_id is None:
+            continue
+
+        if not isinstance(params, dict):
+            _write_json(_error_response(req_id, -32602, "Invalid params"))
             continue
 
         if method == "initialize":
@@ -164,17 +178,27 @@ def run_stdio_server(
 
         if method == "tools/call":
             name = params.get("name")
-            arguments = params.get("arguments") or {}
+            arguments = params.get("arguments")
+            if arguments is None:
+                arguments = {}
+            if not isinstance(arguments, dict):
+                _write_json(_error_response(req_id, -32602, "Invalid params"))
+                continue
 
             if not name:
                 _write_json(_error_response(req_id, -32602, "Missing tool name"))
                 continue
 
-            if not isinstance(name, str) or (authorize is not None and not any(
-                tool["name"] == name for tool in visible_tools()["tools"]
-            )):
-                _write_json(_error_response(req_id, -32601, "Tool unavailable"))
+            if not isinstance(name, str):
+                _write_json(_error_response(req_id, -32602, "Invalid params"))
                 continue
+
+            admitted = None
+            if authorize is not None:
+                admitted = next((tool for tool in visible_tools()["tools"] if tool["name"] == name), None)
+                if admitted is None:
+                    _write_json(_error_response(req_id, -32601, "Tool unavailable"))
+                    continue
             handler = handlers.get(name)
             if handler is None:
                 _write_json(
@@ -199,6 +223,20 @@ def run_stdio_server(
                     text = json.dumps(raw_result, ensure_ascii=False, default=str)
                     content = [{"type": "text", "text": text}]
 
+                if max_result_bytes is not None and (
+                    len(json.dumps(content, ensure_ascii=False, allow_nan=False).encode("utf-8"))
+                    > max_result_bytes
+                ):
+                    _write_json(_error_response(req_id, -32603, "Tool response exceeds its size limit"))
+                    continue
+                if admitted is not None:
+                    current = next(
+                        (tool for tool in visible_tools()["tools"] if tool["name"] == name), None
+                    )
+                    if current != admitted:
+                        _write_json(_error_response(req_id, -32601, "Tool unavailable"))
+                        continue
+
                 _write_json(
                     {
                         "jsonrpc": "2.0",
@@ -208,7 +246,10 @@ def run_stdio_server(
                 )
             except Exception as exc:
                 _write_json(
-                    _error_response(req_id, -32603, f"Tool execution failed: {exc}")
+                    _error_response(
+                        req_id, -32603,
+                        "Tool execution failed" if authorize is not None else f"Tool execution failed: {exc}",
+                    )
                 )
             continue
 
