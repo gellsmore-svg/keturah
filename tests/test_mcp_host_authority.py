@@ -59,3 +59,54 @@ def test_invalid_and_oversize_frames_leave_server_usable(monkeypatch):
     assert "size limit" in excess["error"]["message"]
     assert result["result"]["content"][0]["text"] == '"x"'
     assert calls == [400, 1]
+
+
+def test_revocation_masks_oversize_and_handler_failures(monkeypatch):
+    name = "memory.recall"
+    registry = Registry([manifest("memory", capabilities=[capability("recall", "Read a memory")])])
+    granted = [True]
+
+    def policy(*_):
+        return granted[0]
+
+    def handler(branch):
+        granted[0] = False
+        if branch == "exception":
+            raise RuntimeError("private detail")
+        return "x" * 500
+
+    for branch in ("exception", "oversize"):
+        granted[0] = True
+        request = {"id": 1, "method": "tools/call", "params": {"name": name, "arguments": {"branch": branch}}}
+        monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps(request)))
+        output = io.StringIO()
+        monkeypatch.setattr("sys.stdout", output)
+        run_stdio_server(registry, handlers={name: handler}, authorize=policy, max_result_bytes=100)
+        assert json.loads(output.getvalue())["error"] == {"code": -32601, "message": "Tool unavailable"}
+
+
+def test_declared_argument_validation_precedes_handler_and_policy_errors_fail_closed(monkeypatch):
+    name = "memory.recall"
+    registry = Registry([manifest("memory", capabilities=[capability("recall", "Read a memory")])])
+    req = {"id": 1, "method": "tools/call", "params": {"name": name, "arguments": {"query": 1}}}
+    monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps(req)))
+    output = io.StringIO()
+    monkeypatch.setattr("sys.stdout", output)
+
+    def handler(**_):
+        raise AssertionError("invalid arguments reached handler")
+
+    run_stdio_server(
+        registry, handlers={name: handler}, authorize=lambda *_: True,
+        validate_arguments=lambda tool, args: tool["name"] == name and isinstance(args.get("query"), str),
+    )
+    assert json.loads(output.getvalue())["error"]["code"] == -32602
+
+    def unavailable(*_):
+        raise RuntimeError("private policy error")
+
+    monkeypatch.setattr("sys.stdin", io.StringIO(json.dumps(req)))
+    output = io.StringIO()
+    monkeypatch.setattr("sys.stdout", output)
+    run_stdio_server(registry, handlers={name: handler}, authorize=unavailable)
+    assert json.loads(output.getvalue())["error"] == {"code": -32601, "message": "Tool unavailable"}
