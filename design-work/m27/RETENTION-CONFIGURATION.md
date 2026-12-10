@@ -1,45 +1,33 @@
-# M2.7: the simplest configuration for one mind's automatic retention
+# M2.7 native retention permissions
 
-10 December 2026. This covers Keturah's part of the M2.7 owner direction:
-ordinary cognitive retention needs no per-contribution grant; native host
-trust and permissions stay in force; there is no new identity or
-intermediary machinery.
+An operator enables automatic retention for one mind's domain with
+`abigail --mind … retention enable --domain …`. Keturah provides the
+existing MCP registry and invocation path. Abigail checks the retention
+setting and current turn at invocation. The native host still controls trust,
+and the proposal projection keeps its separate short-lived grant.
 
-## What changed in Abigail (PR #7)
+## Verified Codex configuration
 
-- `abigail.retain` is offered only when the operator has enabled
-  retention for the mind's domain (`retention enable --domain …`). That
-  domain-level opt-in is the only gate.
-- The per-launch proposal lease is unchanged and still applies to
-  `abigail.propose`. That is the right place for it: a proposal asks a
-  human to adopt a change to a governing artefact. A retained record is
-  the mind's own memory and is neither truth nor action.
+Abigail's launcher works in Codex 0.174.0 with these two overrides:
 
-## Host permissions: where per-item approval could creep back
+```text
+-c 'mcp_servers.abigail.default_tools_approval_mode="prompt"'
+-c 'mcp_servers.abigail.tools={"abigail.retain"={approval_mode="approve"}}'
+```
 
-| Host | Current Abigail launch setting | Effect on `retain` / `recall` | Status |
-| --- | --- | --- | --- |
-| Claude Code 2.1.341 (verified natively, Abigail `evidence/2026-12-10-m27`) | `--allowedTools mcp__abigail` | Run without prompting; other tools keep normal native permissions | Matches the direction |
-| Codex 0.174.0 | `mcp_servers.abigail.default_tools_approval_mode = "prompt"` | **Every** MCP call, including each `retain`, asks the human to approve | Reintroduces per-item approval at the host level |
+The quoted tool key in the inline TOML table is literal. A dotted CLI
+override for the same tool still prompted in the initial trial. In the
+successful trial Codex made two retention calls without a prompt and asked
+before the explicit recall call. The fresh session answered from the trusted
+hook's context after the operator cancelled its explicit recall call.
+`abigail.propose` inherits the prompt and still requires a valid Abigail
+lease. The launch retains the normal sandbox and shell approval policy.
 
-**Recommended Codex configuration, to verify on a real Codex session:**
-- no prompt for `abigail.recall` and `abigail.retain`, which are ordinary
-  cognition inside the enabled domain;
-- keep the prompt for `abigail.propose` and any tool that writes outside
-  the mind.
+Abigail #7 records the synthetic interactive Codex trial. The earlier
+Claude Code 2.1.341 evidence is preserved there. For a repeat of that trial,
+Abigail's runner grants only the exact `mcp__abigail__abigail.retain` and
+`mcp__abigail__abigail.recall` native tools in its synthetic profile. The
+Claude trial used the earlier retention implementation.
 
-If Codex supports approval only per server, the simplest option is two
-MCP server entries: a non-prompting one exposing `recall` and `retain`,
-and a prompting one exposing `propose`. The Codex sandbox and the
-`approval_policy` for shell and file actions stay as they are. Abigail
-never needs them for retention.
-
-**Not verified here.** Running Codex requires a separate provider, and
-this session uses only its own authorised model. This is recorded as an
-open question for a Codex-side check.
-
-## Not added
-
-No new identity infrastructure, signatures, participant grants or
-capability intermediary. Keturah's discovery and host gate remain for
-genuinely restricted or external operations.
+- [Abigail PR #7 and the synthetic native evidence](https://github.com/gellsmore-svg/Abigail/pull/7)
+- [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
