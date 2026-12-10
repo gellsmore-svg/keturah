@@ -25,8 +25,8 @@ lease. The launch retains the normal sandbox and shell approval policy.
 
 Abigail #7 records the synthetic interactive Codex trial. The earlier
 Claude Code 2.1.341 evidence is preserved there. For a repeat of that trial,
-Abigail's runner grants only the exact `mcp__abigail__abigail.retain` and
-`mcp__abigail__abigail.recall` native tools in its synthetic profile. The
+Abigail's runner grants only the exact `mcp__abigail__abigail_retain` and
+`mcp__abigail__abigail_recall` native tools in its synthetic profile. The
 Claude trial used the earlier retention implementation.
 
 - [Abigail PR #7 and the synthetic native evidence](https://github.com/gellsmore-svg/Abigail/pull/7)
