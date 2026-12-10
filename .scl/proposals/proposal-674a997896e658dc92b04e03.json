@@ -1020,18 +1020,26 @@
       }
     },
     {
+      "op": "declare_source",
+      "source": {
+        "alias": "keturah-m27-retention-verification",
+        "path": "design-work/m27/RETENTION-CONFIGURATION.md",
+        "ref": "5c48071fa3da8f6e32b46f51787c00065eab2f61"
+      }
+    },
+    {
       "op": "add_question",
       "question": {
         "Question": "Which per-tool approval setting lets Codex run ordinary cognitive tools (recall, retain) without a human prompt while still prompting for proposals and external writes?",
         "Context": "Abigail's Codex launch currently prompts for every MCP call, which reintroduces per-item approval of cognitive retention at the host level (owner direction 10 Dec 2026 forbids per-contribution approval). Claude Code avoids it via --allowedTools.",
         "Raised by": "M2.7 implementation (Claude Opus 5.5)",
         "Date raised": "2026-12-10",
-        "Status": "open",
+        "Status": "resolved",
         "Risk Level": "Medium",
         "Owner": "product owner",
         "Blocks": "None",
-        "Resolution": "unresolved",
-        "Evidence": "keturah-m27-retention-config:design-work/m27/RETENTION-CONFIGURATION.md#Host permissions: where per-item approval could creep back"
+        "Resolution": "The verified Codex 0.174.0 launch uses an inline TOML tools table with the literal abigail.retain key and approval mode approve. Other explicit tools retain the native prompt. The fresh session demonstrated trusted prompt-hook recall after explicit recall was cancelled.",
+        "Evidence": "keturah-m27-retention-verification:design-work/m27/RETENTION-CONFIGURATION.md#Verified Codex configuration"
       }
     }
   ],
