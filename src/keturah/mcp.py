@@ -76,6 +76,8 @@ def run_stdio_server(
     server_name: str = "keturah-mcp",
     server_version: str | None = None,
     authorize: Callable[[str, str], bool] | None = None,
+    max_result_bytes: int | None = None,
+    validate_arguments: Callable[[Mapping[str, Any], dict], bool] | None = None,
 ) -> None:
     """Run a blocking stdio MCP server.
 
@@ -89,11 +91,20 @@ def run_stdio_server(
               **kwargs from the tool arguments and returns a JSON-serializable result.
 
     authorize: optional host policy consulted with the name and exact declaration
-              fingerprint before disclosure and every call.
+              fingerprint before discovery, invocation, and result publication.
+              A refusal after invocation withholds the result. Handlers remain
+              responsible for authorising any mutation at their own commit boundary.
+    max_result_bytes: optional encoded byte limit for result content.
+    validate_arguments: optional host validator for the tool's exact declaration
+                        and incoming arguments, after admission.
 
     The server is intentionally minimal and synchronous. It is suitable for
     local stdio MCP clients. For production use, wrap in a small process manager.
     """
+    if max_result_bytes is not None and (
+        type(max_result_bytes) is not int or max_result_bytes <= 0
+    ):
+        raise ValueError("max_result_bytes must be a positive integer.")
     handlers = dict(handlers or {})
     if server_version is None:
         try:
@@ -103,14 +114,21 @@ def run_stdio_server(
         except Exception:
             server_version = "0.0.0+local"
 
+    def allowed(tool):
+        if authorize is None:
+            return True
+        try:
+            return authorize(tool["name"], tool_contract_revision(tool)) is True
+        except Exception:
+            return False
+
     def visible_tools():
         result = _callable_tools_result(registry.to_mcp(namespaced=True), handlers)
-        if authorize is not None:
-            result["tools"] = [
-                tool for tool in result["tools"]
-                if authorize(tool["name"], tool_contract_revision(tool))
-            ]
+        result["tools"] = [tool for tool in result["tools"] if allowed(tool)]
         return result
+
+    def declaration(name):
+        return next((tool for tool in visible_tools()["tools"] if tool["name"] == name), None)
 
     for raw_line in sys.stdin:
         line = raw_line.strip()
@@ -131,10 +149,16 @@ def run_stdio_server(
 
         method = req.get("method")
         req_id = req.get("id")
-        params = req.get("params") or {}
+        params = req.get("params")
+        if params is None:
+            params = {}
 
         # Notifications (no id) are fire-and-forget
         if req_id is None:
+            continue
+
+        if not isinstance(params, dict):
+            _write_json(_error_response(req_id, -32602, "Invalid params"))
             continue
 
         if method == "initialize":
@@ -164,17 +188,27 @@ def run_stdio_server(
 
         if method == "tools/call":
             name = params.get("name")
-            arguments = params.get("arguments") or {}
+            arguments = params.get("arguments")
+            if arguments is None:
+                arguments = {}
+            if not isinstance(arguments, dict):
+                _write_json(_error_response(req_id, -32602, "Invalid params"))
+                continue
 
             if not name:
                 _write_json(_error_response(req_id, -32602, "Missing tool name"))
                 continue
 
-            if not isinstance(name, str) or (authorize is not None and not any(
-                tool["name"] == name for tool in visible_tools()["tools"]
-            )):
-                _write_json(_error_response(req_id, -32601, "Tool unavailable"))
+            if not isinstance(name, str):
+                _write_json(_error_response(req_id, -32602, "Invalid params"))
                 continue
+
+            admitted = None
+            if authorize is not None or validate_arguments is not None:
+                admitted = declaration(name)
+                if admitted is None:
+                    _write_json(_error_response(req_id, -32601, "Tool unavailable"))
+                    continue
             handler = handlers.get(name)
             if handler is None:
                 _write_json(
@@ -182,34 +216,37 @@ def run_stdio_server(
                 )
                 continue
 
+            status = None
+            content = None
             try:
-                # Call the handler. Handlers are expected to be **kwargs friendly
-                # or accept a single dict. We prefer ** unpacking for MCP style.
-                if callable(handler):
-                    raw_result = handler(**arguments) if arguments else handler()
+                if validate_arguments is not None and validate_arguments(admitted, arguments) is not True:
+                    status = (-32602, "Invalid params")
                 else:
-                    raw_result = handler
-
-                # MCP expects content blocks for the result.
-                # We support both plain return values and already-structured content.
-                if isinstance(raw_result, dict) and "content" in raw_result:
-                    content = raw_result["content"]
-                else:
-                    # Default: serialize as text block (clients can parse JSON inside)
-                    text = json.dumps(raw_result, ensure_ascii=False, default=str)
-                    content = [{"type": "text", "text": text}]
-
-                _write_json(
-                    {
-                        "jsonrpc": "2.0",
-                        "id": req_id,
-                        "result": {"content": content},
-                    }
-                )
+                    raw_result = handler(**arguments) if callable(handler) else handler
+                    if isinstance(raw_result, dict) and "content" in raw_result:
+                        content = raw_result["content"]
+                        if not isinstance(content, list) or any(
+                            not isinstance(block, dict) or not isinstance(block.get("type"), str)
+                            or (block["type"] == "text" and not isinstance(block.get("text"), str))
+                            for block in content
+                        ):
+                            raise ValueError("Invalid MCP content blocks")
+                    else:
+                        payload = json.dumps(raw_result, ensure_ascii=False, default=str, allow_nan=False)
+                        content = [{"type": "text", "text": payload}]
+                    size = len(json.dumps(content, ensure_ascii=False, allow_nan=False).encode("utf-8"))
+                    if max_result_bytes is not None and size > max_result_bytes:
+                        status = (-32603, "Tool response exceeds its size limit")
             except Exception as exc:
-                _write_json(
-                    _error_response(req_id, -32603, f"Tool execution failed: {exc}")
-                )
+                message = "Tool execution failed" if authorize is not None else f"Tool execution failed: {exc}"
+                status = (-32603, message)
+
+            if admitted is not None and declaration(name) != admitted:
+                status = (-32601, "Tool unavailable")
+            if status is not None:
+                _write_json(_error_response(req_id, *status))
+            else:
+                _write_json({"jsonrpc": "2.0", "id": req_id, "result": {"content": content}})
             continue
 
         # Unknown method
