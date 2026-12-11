@@ -4,6 +4,14 @@
     {
       "op": "declare_source",
       "source": {
+        "alias": "m28-keturah-verified",
+        "path": "tests/test_mcp_host_authority.py",
+        "ref": "cc241bfab56b3ef17b56fd2bedebb24fcbf20039"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
         "alias": "keturah-product-design",
         "path": "design-work/product-iomr/design-basis.md",
         "ref": "2026-12-07-issue-17-candidate"
@@ -538,9 +546,10 @@
           "evidence": [
             "keturah-product-design:design-work/product-iomr/design-basis.md#Discovery boundary",
             "owner-direction-2026-12-07:design-work/product-iomr/owner-direction-2026-12-07.md#OQ-001",
-            "keturah-m1-evidence:examples/COGNITIVE-SUPPLIERS.md#What the run showed (a real stdio MCP session)"
+            "keturah-m1-evidence:examples/COGNITIVE-SUPPLIERS.md#What the run showed (a real stdio MCP session)",
+            "m28-keturah-verified:tests/test_mcp_host_authority.py#L115"
           ],
-          "acceptance": "Listing a fixture tool does not authorise a call. Invoking it because it is listed fails the check."
+          "acceptance": "Listing a fixture tool does not authorise a call. Invoking it because it is listed fails the check. Exercise read, ordinary cognitive writes and a governing proposal under their respective host decisions. A cognitive revocation can withhold publication while an authorised read continues."
         }
       }
     },
