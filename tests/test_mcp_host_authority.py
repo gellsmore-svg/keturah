@@ -110,3 +110,38 @@ def test_declared_argument_validation_precedes_handler_and_policy_errors_fail_cl
     monkeypatch.setattr("sys.stdout", output)
     run_stdio_server(registry, handlers={name: handler}, authorize=unavailable)
     assert json.loads(output.getvalue())["error"] == {"code": -32601, "message": "Tool unavailable"}
+
+
+def test_cognitive_write_policy_is_distinct_from_read_and_proposal(monkeypatch):
+    registry = Registry([manifest("mind", capabilities=[
+        capability("recall", "Read current evidence"),
+        capability("retain", "Retain selected understanding"),
+        capability("select_inquiry", "Retain an inquiry decision"),
+        capability("propose", "Stage a governing proposal"),
+    ])])
+    approved = {tool["name"]: tool_contract_revision(tool) for tool in registry.to_mcp()["tools"]}
+    names = ["mind.recall", "mind.retain", "mind.select_inquiry", "mind.propose"]
+    calls = []
+
+    def handler(name):
+        calls.append(name)
+        if name == "mind.select_inquiry":
+            approved.pop("mind.retain")
+            approved.pop("mind.select_inquiry")
+        return name
+
+    allowed = {"mind.recall", "mind.retain", "mind.select_inquiry"}
+    requests = [{"id": 1, "method": "tools/list"}, *[
+        {"id": i, "method": "tools/call", "params": {"name": name}}
+        for i, name in enumerate([*names, "mind.retain", "mind.recall"], 2)
+    ]]
+    monkeypatch.setattr("sys.stdin", io.StringIO("\n".join(map(json.dumps, requests))))
+    output = io.StringIO()
+    monkeypatch.setattr("sys.stdout", output)
+    run_stdio_server(registry, handlers={n: lambda n=n: handler(n) for n in names},
+                     authorize=lambda n, revision: n in allowed and approved.get(n) == revision)
+    listed, recall, retained, revoked, denied, stopped, subsequent = map(json.loads, output.getvalue().splitlines())
+    assert {t["name"] for t in listed["result"]["tools"]} == allowed
+    assert {"result"} <= recall.keys() & retained.keys() & subsequent.keys()
+    assert revoked["error"] == denied["error"] == stopped["error"]
+    assert calls == ["mind.recall", "mind.retain", "mind.select_inquiry", "mind.recall"]
