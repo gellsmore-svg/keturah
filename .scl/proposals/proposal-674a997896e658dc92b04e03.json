@@ -1077,6 +1077,16 @@
         "to": "model-serve-declared-call",
         "rationale": "Serving across products is a declared call."
       }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-one-registry-many-products",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "Ed serves its own manifest through keturah.mcp.run_stdio_server with its handlers (ed-witness mcp), without depending on other products' servers. keturah-mcp's family registry does not yet discover Ed; products are added to it by name in Keturah's code."
+        }
+      }
     }
   ],
   "base_revision": "3af8cf00e5b974a4823c30a4ab057866d1e509c8e1cb93ef7f885da8dca4549f",
