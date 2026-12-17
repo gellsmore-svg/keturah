@@ -1087,6 +1087,16 @@
           "gaps": "Ed serves its own manifest through keturah.mcp.run_stdio_server with its handlers (ed-witness mcp), without depending on other products' servers. keturah-mcp's family registry does not yet discover Ed; products are added to it by name in Keturah's code."
         }
       }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-one-registry-many-products",
+      "patch": {
+        "status": "partial",
+        "metadata": {
+          "gaps": "keturah-mcp discovers every installed product that declares itself in the keturah.products entry-point group (87fd015), without naming products in Keturah; a product that fails to load is reported and skipped. Shown with Ed: 23 of its tools served beside Tirzah's against the full corpus, and a call answered. Not yet in a released Keturah; Tirzah and Mahalath do not yet declare themselves this way."
+        }
+      }
     }
   ],
   "base_revision": "3af8cf00e5b974a4823c30a4ab057866d1e509c8e1cb93ef7f885da8dca4549f",
