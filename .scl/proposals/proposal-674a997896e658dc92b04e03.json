@@ -1097,6 +1097,13 @@
           "gaps": "keturah-mcp discovers every installed product that declares itself in the keturah.products entry-point group (87fd015), without naming products in Keturah; a product that fails to load is reported and skipped. Shown with Ed: 23 of its tools served beside Tirzah's against the full corpus, and a call answered. Not yet in a released Keturah; Tirzah and Mahalath do not yet declare themselves this way."
         }
       }
+    },
+    {
+      "op": "update_record",
+      "id": "requirement-capability-declares-identities",
+      "patch": {
+        "description": "A capability declaration MAY name the kinds of entity identity it accepts and returns, the relationship types it reports and the revisions and constraints that apply, and the catalogue SHALL show them with the product's version, so a consumer can find which capabilities accept an identity or can operate on a result, without reading their code and without a second registry."
+      }
     }
   ],
   "base_revision": "3af8cf00e5b974a4823c30a4ab057866d1e509c8e1cb93ef7f885da8dca4549f",
