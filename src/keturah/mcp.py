@@ -254,6 +254,39 @@ def run_stdio_server(
             _write_json(_error_response(req_id, -32601, f"Method not found: {method}"))
 
 
+PRODUCT_GROUP = "keturah.products"
+
+
+def discover_products(registry: Registry, handlers: dict[str, Callable[..., Any]], *, entry_points=None) -> list[str]:
+    """Add every installed product that declares itself in the ``keturah.products`` group.
+
+    Each entry point names a callable returning ``(manifest, handlers)``: the
+    product's own manifest and a mapping of tool name to handler. Keturah does
+    not import products by name, and a product that fails to load is reported
+    on stderr and skipped. A product already in the registry is not added twice.
+    Handlers are registered under the plain name and as ``product.name``.
+    """
+    if entry_points is None:
+        from importlib.metadata import entry_points as _entry_points
+
+        entry_points = _entry_points(group=PRODUCT_GROUP)
+    added = []
+    for point in entry_points:
+        try:
+            manifest, product_handlers = point.load()()
+        except Exception as exc:  # a broken product must not stop the others
+            print(f"keturah-mcp: product {point.name!r} not loaded: {exc}", file=sys.stderr)
+            continue
+        if manifest.product in registry.products():
+            continue
+        registry.add(manifest)
+        for name, handler in (product_handlers or {}).items():
+            short = name.split(".", 1)[1] if name.startswith(f"{manifest.product}.") else name
+            handlers[f"{manifest.product}.{short}"] = handler
+        added.append(manifest.product)
+    return added
+
+
 def main(argv: list[str] | None = None) -> None:
     """Entry point for the Keturah MCP stdio server.
 
@@ -346,6 +379,14 @@ def main(argv: list[str] | None = None) -> None:
                     file=sys.stderr,
                 )
             reg = None  # fall through to demo
+
+    if not args.demo:
+        # Products that declare themselves, whether or not the family registry loaded.
+        from .registry import Registry as _Registry
+
+        target = reg if reg is not None else _Registry()
+        if discover_products(target, handlers) and reg is None:
+            reg = target
 
     if args.demo or reg is None:
         from . import capability, manifest, Registry

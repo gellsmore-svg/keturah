@@ -227,3 +227,31 @@ def test_absent_denied_and_non_served_are_indistinguishable_to_caller():
     assert absent == denied == non_served
     assert absent[0]["result"] == {"tools": []}
     assert absent[1]["error"]["code"] == -32601
+
+
+def test_installed_products_declare_themselves(capsys):
+    from keturah import Registry, capability, manifest
+    from keturah.mcp import discover_products
+
+    class Point:
+        def __init__(self, name, target):
+            self.name, self._target = name, target
+
+        def load(self):
+            return self._target
+
+    def good():
+        product = manifest("ed", version="1", capabilities=[capability("explore_word", "Explore a word", input_schema={"type": "object"})])
+        return product, {"explore_word": lambda **kw: {"ok": kw}}
+
+    def broken():
+        raise RuntimeError("no corpus configured")
+
+    registry, handlers = Registry(), {}
+    added = discover_products(registry, handlers, entry_points=[Point("ed", good), Point("bad", broken)])
+    assert added == ["ed"] and registry.products() == ["ed"]
+    assert set(handlers) == {"ed.explore_word"}
+    assert "product 'bad' not loaded: no corpus configured" in capsys.readouterr().err
+    assert discover_products(registry, handlers, entry_points=[Point("ed", good)]) == []
+    tools = [tool["name"] for tool in registry.to_mcp(namespaced=True)["tools"]]
+    assert tools == ["ed.explore_word"]
