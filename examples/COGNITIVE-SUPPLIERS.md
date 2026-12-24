@@ -1,7 +1,7 @@
 # Cognitive supplier discovery and host-approved invocation (M1)
 
 9 December 2026. Keturah's slice of collective milestone M1, from the first
-CURRENT NEXT TRANCHE in [BUILD-NEXT.md](../BUILD-NEXT.md). This is an
+CURRENT NEXT TRANCHE in [the earlier direction](../docs/history/BUILD-NEXT-to-2026-12-24.md). This is an
 optional example. It is not a mandatory proxy, and it does not replace a
 harness's own tool management.
 
