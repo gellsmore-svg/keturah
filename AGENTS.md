@@ -1,6 +1,7 @@
 # Working on Keturah
 
-Keturah describes what a model can call in a product, once, in a form that is also MCP. It is useful by itself. [Abigail](https://github.com/gellsmore-svg/Abigail) is one of its consumers.
+Keturah describes what a model can call in a product, once, in a form that is also MCP. It is useful by itself. [Abigail](https://github.com/gellsmore-svg/Abigail) and
+[Jethro](https://github.com/gellsmore-svg/Jethro) are among its present or intended consumers.
 
 Read [BUILD-NEXT.md](BUILD-NEXT.md) for the current direction. It is the only one. [`docs/history/`](docs/history) holds earlier
 directions, which explain decisions and give no instructions.
