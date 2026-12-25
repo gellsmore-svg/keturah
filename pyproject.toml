@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "keturah"
-version = "0.5.1"
+version = "0.6.0"
 description = "Keturah — a uniform, MCP-bridgeable manifest of a product's LLM-consumable interfaces."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -38,7 +38,7 @@ keturah-mcp = "keturah.mcp:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-keturah = ["py.typed"]
+keturah = ["py.typed", "data/*.json"]
 
 [tool.ruff]
 target-version = "py311"

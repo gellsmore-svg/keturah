@@ -40,6 +40,7 @@ from keturah.envelope import (
 )
 from keturah.registry import Registry
 from keturah.mcp import run_stdio_server
+from keturah.reference import REFERENCE_CONTRACT, InvalidReference, Reference, reference_contract
 
 __all__ = [
     "normalise_confidence",
@@ -72,4 +73,8 @@ __all__ = [
     "validate_capability",
     "validate_manifest",
     "run_stdio_server",
+    "REFERENCE_CONTRACT",
+    "InvalidReference",
+    "Reference",
+    "reference_contract",
 ]

@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+## [0.6.0] — 2026-12-25
+
+### Added
+- `keturah.reference`: one versioned way to name a thing that a component owns,
+  with its mind or workspace and an exact revision (`keturah.reference.v1`).
+  Abigail M3.7's references are already in this form. Jethro 0.4's, SCL's and
+  Tirzah's forms convert both ways, and a conversion that would lose something
+  is refused. `reference_contract()` returns the grammar with test examples.
+
 ## [0.5.1] — 2026-08-21
 
 ### Fixed

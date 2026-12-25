@@ -1,0 +1,241 @@
+{
+ "contract": "keturah.reference.v1",
+ "form": "authority[:instance]/kind/identifier[@revision]",
+ "parts": {
+  "authority": {
+   "pattern": "[a-z][a-z0-9._-]{0,39}",
+   "required": true
+  },
+  "instance": {
+   "pattern": "[A-Za-z0-9._-]{1,100}",
+   "required": false
+  },
+  "kind": {
+   "pattern": "[a-z][a-z0-9._-]{0,39}",
+   "required": true
+  },
+  "identifier": {
+   "characters": "1-500",
+   "required": true
+  },
+  "revision": {
+   "characters": "1-200",
+   "required": false
+  }
+ },
+ "escaped": "In identifier and revision, '%', '@', white space and control characters are written as the percent-encoded, upper-case bytes of their UTF-8. Nothing else is escaped.",
+ "rules": [
+  "Each reference has one text. Text in any other form is refused, not repaired.",
+  "Case and Unicode code points are kept as given and are significant.",
+  "A reference without a revision means the thing, not its latest revision.",
+  "Revisions are compared for equality only. Their order is the authority's to state.",
+  "When only one of two references names an instance, whether they mean the same thing is unknown.",
+  "A reference says nothing about where the thing can be fetched, whether it exists or who may read it."
+ ],
+ "valid": [
+  {
+   "text": "abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2",
+   "authority": "abigail",
+   "instance": "mind-3f9a21c4",
+   "kind": "memory",
+   "identifier": "u-3bdbe56ed4cbe34f",
+   "revision": "2",
+   "shows": "a memory in one mind, at one revision"
+  },
+  {
+   "text": "abigail:mind-3f9a21c4/question/agenda:cbo:17",
+   "authority": "abigail",
+   "instance": "mind-3f9a21c4",
+   "kind": "question",
+   "identifier": "agenda:cbo:17",
+   "revision": null,
+   "shows": "an identifier that holds colons"
+  },
+  {
+   "text": "jethro:mind-3f9a21c4/task/task-0f31c2a97d5e",
+   "authority": "jethro",
+   "instance": "mind-3f9a21c4",
+   "kind": "task",
+   "identifier": "task-0f31c2a97d5e",
+   "revision": null,
+   "shows": "a task, whatever its wording"
+  },
+  {
+   "text": "jethro:mind-3f9a21c4/task/task-0f31c2a97d5e@3",
+   "authority": "jethro",
+   "instance": "mind-3f9a21c4",
+   "kind": "task",
+   "identifier": "task-0f31c2a97d5e",
+   "revision": "3",
+   "shows": "the task as it was worded at its third revision"
+  },
+  {
+   "text": "deborah/process/reply-to-a-reviewer@7",
+   "authority": "deborah",
+   "instance": null,
+   "kind": "process",
+   "identifier": "reply-to-a-reviewer",
+   "revision": "7",
+   "shows": "a process at one plan revision"
+  },
+  {
+   "text": "deborah/definition/2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+   "authority": "deborah",
+   "instance": null,
+   "kind": "definition",
+   "identifier": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae",
+   "revision": null,
+   "shows": "a definition named by its content"
+  },
+  {
+   "text": "tirzah:shared-memory/source/field-notes/2026-12@4",
+   "authority": "tirzah",
+   "instance": "shared-memory",
+   "kind": "source",
+   "identifier": "field-notes/2026-12",
+   "revision": "4",
+   "shows": "an identifier that holds a slash"
+  },
+  {
+   "text": "mahalath:mind-3f9a21c4/meaning/abide@1",
+   "authority": "mahalath",
+   "instance": "mind-3f9a21c4",
+   "kind": "meaning",
+   "identifier": "abide",
+   "revision": "1",
+   "shows": "a meaning in one mind's lexicon"
+  },
+  {
+   "text": "scl:jethro/requirement/requirement-stable-task-identity",
+   "authority": "scl",
+   "instance": "jethro",
+   "kind": "requirement",
+   "identifier": "requirement-stable-task-identity",
+   "revision": null,
+   "shows": "a record in one SCL model"
+  },
+  {
+   "text": "ed/passage/John.15.4",
+   "authority": "ed",
+   "instance": null,
+   "kind": "passage",
+   "identifier": "John.15.4",
+   "revision": null,
+   "shows": "a thing that is the same for everyone"
+  },
+  {
+   "text": "ed/passage/יוחנן%2015:4@MT%401",
+   "authority": "ed",
+   "instance": null,
+   "kind": "passage",
+   "identifier": "יוחנן 15:4",
+   "revision": "MT@1",
+   "shows": "text outside ASCII is kept, and a space and an at sign are escaped"
+  },
+  {
+   "text": "tirzah:shared-memory/source/50%25%20done@sha256:ab12",
+   "authority": "tirzah",
+   "instance": "shared-memory",
+   "kind": "source",
+   "identifier": "50% done",
+   "revision": "sha256:ab12",
+   "shows": "a percent sign is escaped, and a revision need not be a number"
+  }
+ ],
+ "invalid": [
+  {
+   "text": "abigail:memory:u-3bdbe56ed4cbe34f@2",
+   "why": "the earlier colon form; convert it"
+  },
+  {
+   "text": "jethro::requirement-stable-task-identity",
+   "why": "SCL's own form; convert it"
+  },
+  {
+   "text": "Abigail/memory/u-1",
+   "why": "an authority is lower-case"
+  },
+  {
+   "text": "abigail/memory",
+   "why": "no identifier"
+  },
+  {
+   "text": "abigail/memory/",
+   "why": "an empty identifier"
+  },
+  {
+   "text": "abigail/memory/u-1@",
+   "why": "an empty revision"
+  },
+  {
+   "text": "abigail/memory/u-1@2@3",
+   "why": "an at sign inside a part is escaped"
+  },
+  {
+   "text": "abigail:/memory/u-1",
+   "why": "an empty instance"
+  },
+  {
+   "text": "ed/passage/John 15",
+   "why": "a space is escaped"
+  },
+  {
+   "text": "ed/passage/50%",
+   "why": "a percent sign is escaped"
+  },
+  {
+   "text": "ed/passage/John%2E15",
+   "why": "a full stop is not escaped"
+  },
+  {
+   "text": "ed/passage/a%2fb",
+   "why": "escapes are upper-case, and a slash is not escaped"
+  },
+  {
+   "text": " ed/passage/John.15.4",
+   "why": "nothing is trimmed"
+  },
+  {
+   "text": "https://example.org/task/1",
+   "why": "a location"
+  }
+ ],
+ "conversions": [
+  {
+   "from": "colon",
+   "value": "abigail:memory:u-3bdbe56ed4cbe34f@2",
+   "instance": null,
+   "text": "abigail/memory/u-3bdbe56ed4cbe34f@2",
+   "note": "the mind was never recorded, so it stays unstated"
+  },
+  {
+   "from": "colon",
+   "value": "abigail:memory:u-3bdbe56ed4cbe34f@2",
+   "instance": "mind-3f9a21c4",
+   "text": "abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2"
+  },
+  {
+   "from": "colon",
+   "value": "abigail:question:agenda:cbo:17@3",
+   "instance": "mind-3f9a21c4",
+   "text": "abigail:mind-3f9a21c4/question/agenda:cbo:17@3"
+  },
+  {
+   "from": "scl",
+   "value": "jethro::requirement-stable-task-identity",
+   "kind": "requirement",
+   "text": "scl:jethro/requirement/requirement-stable-task-identity"
+  },
+  {
+   "from": "triple",
+   "value": [
+    "source",
+    "u-3bdbe56ed4cbe34f",
+    2
+   ],
+   "authority": "abigail",
+   "instance": "mind-3f9a21c4",
+   "text": "abigail:mind-3f9a21c4/source/u-3bdbe56ed4cbe34f@2"
+  }
+ ]
+}
