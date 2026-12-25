@@ -107,6 +107,14 @@ nothing installed.
 validator can check that it points at something. `normalise_evidence` upgrades
 older free-text evidence lists, so existing producers keep working.
 
+## Naming a thing another component owns
+
+`keturah.reference` gives the family one way to write a reference:
+`abigail:mind-3f9a21c4/memory/u-3bdbe56ed4cbe34f@2`. It says who is
+responsible for the thing, which mind it belongs to and which revision is
+meant. It says nothing about where it is stored or who may read it. See
+[docs/references.md](docs/references.md).
+
 ## Versioning
 
 Manifests carry `schema_version`, and validation requires it to equal
