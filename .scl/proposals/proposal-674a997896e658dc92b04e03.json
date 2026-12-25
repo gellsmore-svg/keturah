@@ -970,8 +970,8 @@
       "op": "declare_source",
       "source": {
         "alias": "keturah-m1-tranche",
-        "path": "BUILD-NEXT.md",
-        "ref": "cd08cc7b8d297ac6e459999044088e10e06a7dcf"
+        "path": "docs/history/BUILD-NEXT-to-2026-12-24.md",
+        "ref": "63125b7"
       }
     },
     {
@@ -995,7 +995,7 @@
           "acceptance": "With suppliers checked against exact pins, only operations resolved from the pinned code are listed; Abigail pre- and during-turn hooks absent at the pin, and library-only operations, appear in the unavailable report with a reason and never in the tool list; a checkout at another revision is refused.",
           "inference": "Stated by the M1 tranche (do not advertise unimplemented operations). Recording a signature digest per served operation is an implementation choice.",
           "evidence": [
-            "keturah-m1-tranche:BUILD-NEXT.md#P1 — optional cognitive capability contracts",
+            "keturah-m1-tranche:docs/history/BUILD-NEXT-to-2026-12-24.md#P1 — optional cognitive capability contracts",
             "keturah-m1-evidence:examples/COGNITIVE-SUPPLIERS.md#Suppliers at their pins"
           ]
         }
@@ -1040,6 +1040,177 @@
         "Blocks": "None",
         "Resolution": "The verified Codex 0.174.0 launch uses an inline TOML tools table with the literal abigail.retain key and approval mode approve. Other explicit tools retain the native prompt. The fresh session demonstrated trusted prompt-hook recall after explicit recall was cancelled.",
         "Evidence": "keturah-m27-retention-verification:design-work/m27/RETENTION-CONFIGURATION.md#Verified Codex configuration"
+      }
+    },
+    {
+      "op": "declare_source",
+      "source": {
+        "alias": "keturah-references",
+        "path": "docs/references.md",
+        "ref": "592f12d1bfb6bae902ecc6a200be25cd526e6734"
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "intent-shared-naming",
+        "type": "Intent",
+        "name": "Shared naming",
+        "description": "Let independent components name a thing that one of them owns in one versioned form, without a copy, a location or a permission.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "inference": "The owner asked for shared, versioned semantic references for the suite. Placing them in Keturah follows from its being the contract layer with no dependencies.",
+          "evidence": [
+            "keturah-references:docs/references.md#Naming a thing that another component owns"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "intent-shared-naming-refines-intent-declared-capability-discovery",
+        "type": "refines",
+        "from": "intent-shared-naming",
+        "to": "intent-declared-capability-discovery",
+        "rationale": "A versioned contract that independent products can read is part of discovering what they offer."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "outcome-reference-means-the-same",
+        "type": "Outcome",
+        "name": "A reference means the same everywhere",
+        "description": "A reference written by one component is read by another as the same thing, at the same revision, of the same mind or workspace.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "inference": "This is what a consumer can observe.",
+          "measure": "The published examples parse and write back unchanged, and earlier forms convert without loss or are refused.",
+          "evidence": [
+            "keturah-references:docs/references.md#What each part means"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "outcome-reference-means-the-same-delivers-intent-shared-naming",
+        "type": "delivers",
+        "from": "outcome-reference-means-the-same",
+        "to": "intent-shared-naming",
+        "rationale": "It is the observable result of shared naming."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "model-name-owned-thing",
+        "type": "Model",
+        "name": "Name a thing another component owns",
+        "description": "A component writes a reference to a thing it does not own. Another component reads it and asks the authority for the thing.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "inference": "The interaction follows from the contract.",
+          "evidence": [
+            "keturah-references:docs/references.md#Who uses which names"
+          ]
+        },
+        "interaction": [
+          "system-system"
+        ]
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-name-owned-thing-serves-outcome-reference-means-the-same",
+        "type": "serves",
+        "from": "model-name-owned-thing",
+        "to": "outcome-reference-means-the-same",
+        "rationale": "The interaction produces that result."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-name-owned-thing-involves-system-keturah",
+        "type": "involves",
+        "from": "model-name-owned-thing",
+        "to": "system-keturah",
+        "rationale": "Keturah publishes the contract."
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "model-name-owned-thing-involves-system-capability-caller",
+        "type": "involves",
+        "from": "model-name-owned-thing",
+        "to": "system-capability-caller",
+        "rationale": "The caller writes or reads the reference."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-shared-reference",
+        "type": "Requirement",
+        "name": "One versioned reference form",
+        "description": "Keturah SHALL publish a versioned reference form that states authority, instance, kind, identifier and exact revision apart, SHALL report an unstated instance as unknown and not as equal, SHALL NOT read order into revisions, and SHALL convert earlier forms without loss or refuse.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "inference": "Identity, instance, revision, location and permission were conflated in the forms used before.",
+          "acceptance": "Given the published examples, when they are read and written, then the text is unchanged. Given one reference with an instance and one without, when they are compared, then the answer is unknown.",
+          "evidence": [
+            "keturah-references:docs/references.md#What each part means",
+            "keturah-references:docs/references.md#Earlier forms",
+            "keturah-references:docs/references.md#Changes to this contract"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-shared-reference-specifies-model-name-owned-thing",
+        "type": "specifies",
+        "from": "requirement-shared-reference",
+        "to": "model-name-owned-thing",
+        "rationale": "It constrains how a thing is named."
+      }
+    },
+    {
+      "op": "add_record",
+      "record": {
+        "id": "requirement-reference-confers-nothing",
+        "type": "Requirement",
+        "name": "A reference confers no access",
+        "description": "A Keturah reference SHALL NOT carry a location or a permission, and reading one SHALL NOT contact its authority.",
+        "status": "proposed",
+        "metadata": {
+          "basis": "derived",
+          "inference": "The owner stated that a reference confers no access permission.",
+          "acceptance": "Reading a reference needs no network, file or other product.",
+          "evidence": [
+            "keturah-references:docs/references.md#What each part means"
+          ]
+        }
+      }
+    },
+    {
+      "op": "add_relationship",
+      "relationship": {
+        "id": "requirement-reference-confers-nothing-specifies-model-name-owned-thing",
+        "type": "specifies",
+        "from": "requirement-reference-confers-nothing",
+        "to": "model-name-owned-thing",
+        "rationale": "It constrains what a reader may conclude."
       }
     }
   ],
